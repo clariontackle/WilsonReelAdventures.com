@@ -374,12 +374,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 .gal .shot:last-child{grid-column:span 2}
 .final h2{font-size:clamp(2.3rem,11vw,3rem)}
 }
+.promo{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;padding:11px 16px;background:#F95B08;color:#fff;text-decoration:none;text-align:center;font:500 .8rem/1.35 "Barlow",sans-serif;letter-spacing:.04em}
+.promo[hidden],.promonote[hidden]{display:none}
+.promo-k{font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem}
+.promo-c{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.6)}
+.promonote{color:#F95B08;font:600 .74rem/1.5 "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 0!important}
+.seg button small{display:block;margin-top:5px;font-size:.62rem;letter-spacing:.08em;color:#F95B08;text-transform:none}
+.seg button[aria-pressed="true"] small{color:#C44700}
+.lines s{color:#5C6577;margin-right:8px}
+.pn-plan{margin:-8px 0 26px!important}
+.giftcopy .promonote{color:#F95B08;margin-top:16px!important}
 @media (prefers-reduced-motion:reduce){.site *{transition:none!important}}
 
 .filmembed{position:relative;width:100%;aspect-ratio:16/9;border:1px solid rgba(238,241,245,.10);background:#000;overflow:hidden}.filmembed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
 </head>
 <body>
 <div class="site">
+
+<a class="promo" href="#book" data-promo hidden><span class="promo-k">Black Friday · Now through Nov 30</span><span>Book any charter and we add two hours, free.</span><span class="promo-c">See pricing →</span></a>
 
 <nav class="nav" aria-label="Main">
 <div class="wrap">
@@ -469,8 +481,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 <div class="tripbody">
 <p>Snook, redfish, trout, sheepshead and more on the flats and around the mangroves. Rods, tackle and bait are on us.</p>
 <dl class="meta">
-<div><dt>Trips</dt><dd>4, 5 or 6 hours</dd></div>
-<div><dt>Rate</dt><dd>From $550</dd></div>
+<div><dt>Trips</dt><dd data-hours>4, 5 or 6 hours</dd></div>
+<div><dt>Rate</dt><dd data-rate>From $550</dd></div>
 </dl>
 <a class="btn ghost" href="#book" data-book data-trip="inshore">Book This Trip</a>
 </div>
@@ -486,8 +498,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 <div class="tripbody">
 <p>Night netting on the grass flats. We run the shallows with lights, spot your target on the bottom, and drop the net. Fast, hands-on, and a blast.</p>
 <dl class="meta">
-<div><dt>Trips</dt><dd>4, 5 or 6 hours</dd></div>
-<div><dt>Rate</dt><dd>From $550</dd></div>
+<div><dt>Trips</dt><dd data-hours>4, 5 or 6 hours</dd></div>
+<div><dt>Rate</dt><dd data-rate>From $550</dd></div>
 <div><dt>Season</dt><dd class="tbd">[Season dates]</dd></div>
 </dl>
 <a class="btn ghost" href="#book" data-book data-trip="bully">Book This Trip</a>
@@ -508,8 +520,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 <div class="tripbody">
 <p>Flounder, sheepshead and more after dark. We ease across the flats under the lights and you take your shot, with a gig or a bow. Great for families and first timers.</p>
 <dl class="meta">
-<div><dt>Trips</dt><dd>4, 5 or 6 hours</dd></div>
-<div><dt>Rate</dt><dd>From $550</dd></div>
+<div><dt>Trips</dt><dd data-hours>4, 5 or 6 hours</dd></div>
+<div><dt>Rate</dt><dd data-rate>From $550</dd></div>
 <div><dt>Season</dt><dd class="tbd">[Season dates]</dd></div>
 </dl>
 <a class="btn ghost" href="#book" data-book data-trip="gig">Book This Trip</a>
@@ -546,6 +558,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 <div class="panel p-plan" aria-live="polite">
 <div class="step">Step 01</div>
 <h3>Plan Your Trip</h3>
+<p class="promonote pn-plan" data-promo hidden>Black Friday: book by Nov 30 and we add two hours, free.</p>
 <span class="lbl2" id="lh">Trip length</span>
 <div class="seg" role="group" aria-labelledby="lh" data-seg="h">
 <button type="button" data-v="4" aria-pressed="false">4 HR</button><button type="button" data-v="5" aria-pressed="false">5 HR</button><button type="button" data-v="6" aria-pressed="false">6 HR</button>
@@ -632,6 +645,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 <div class="kicker">Gift a Trip</div>
 <h2>Give a Day <span class="chrome">on the Water</span></h2>
 <p>Gift certificates are available for any trip. A great pick for birthdays, holidays and Father's Day.</p>
+<p class="promonote" data-promo hidden>Black Friday: gift certificates bought by Nov 30 get the two free hours too.</p>
 </div>
 <a class="btn" href="mailto:BookWRA@wilsonsreeladventures.com?subject=Gift%20Certificate" data-gift>Get a Gift Certificate <span class="arr">→</span></a>
 </div>
@@ -723,42 +737,51 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 // ===== SITE SETTINGS: edit these =====
 const SETTINGS = {
   bookingUrl: "https://form.jotform.com/263086827542060",  // booking form (swap for FishingBooker Direct later)
-  giftUrl: "",         // gift certificate link (FishingBooker or Square). Empty = opens an email to BookWRA@wilsonsreeladventures.com
+  giftUrl: "https://form.jotform.com/263254641317051",  // gift certificate form. Empty = opens an email to BookWRA@wilsonsreeladventures.com
   photoPrice: 0,       // Clarion photo package price (0 = shows [Price])
   filmPrice: 0,        // Clarion photo + film package price
-  defaultHours: 6
+  defaultHours: 6,
+  promoEnd: "2026-12-01T00:00:00-05:00"  // Black Friday (+2 free hours) runs until this moment, Eastern time. Set to "" to turn it off.
 };
 // =====================================
 (function(){
   const $=id=>document.getElementById(id), fmt=n=>'$'+n.toLocaleString();
   const url=(SETTINGS.bookingUrl||'').trim();
   // Carry the visitor's choices into the JotForm booking form
-  const FORM={trip:'q5_radio3',len:'q6_radio4',guests:'q7_dropdown5',clarion:'q9_checkbox7'};
+  const FORM={trip:'q5_radio3',len:'q6_radio4',lenBF:'tripLengthBF',guests:'q7_dropdown5',clarion:'q9_checkbox7'};
+  const promoOn=!!SETTINGS.promoEnd && Date.now()<Date.parse(SETTINGS.promoEnd);
   const TRIPS={inshore:'Inshore Fishing (Day Trip)',bully:'Bully Netting (Night Trip)',gig:'Gigging & Bowfishing (Night Trip)'};
   const LENS={4:'4 Hours ($550)',5:'5 Hours ($650)',6:'6 Hours ($750)'};
+  const LENS_BF={4:'6 Hours for the price of 4 ($550)',5:'7 Hours for the price of 5 ($650)',6:'8 Hours for the price of 6 ($750)'};
   let touched=false;
   const bookLink=a=>{ const q=[], add=(k,v)=>q.push(k+'='+encodeURIComponent(v));
     const t=a.dataset.trip; if(t&&TRIPS[t]) add(FORM.trip,TRIPS[t]);
-    if(touched||a.hasAttribute('data-plan')){ add(FORM.len,LENS[st.h]); if(st.g<5) add(FORM.guests,String(st.g));
+    if(touched||a.hasAttribute('data-plan')){ if(promoOn) add(FORM.lenBF,LENS_BF[st.h]); else add(FORM.len,LENS[st.h]); if(st.g<5) add(FORM.guests,String(st.g));
       if(st.m==='photo') add(FORM.clarion,'Photo Package'); if(st.m==='film') add(FORM.clarion,'Film Package'); }
     return q.length? url+(url.includes('?')?'&':'?')+q.join('&') : url; };
   document.querySelectorAll('[data-book]').forEach(a=>{ if(!url) return; a.href=url;a.target='_blank';a.rel='noopener';
     const upd=()=>{a.href=bookLink(a);}; ['click','mousedown','touchstart','focus'].forEach(e=>a.addEventListener(e,upd,{passive:true})); });
   const gurl=(SETTINGS.giftUrl||'').trim();
-  document.querySelectorAll('[data-gift]').forEach(a=>{ if(gurl){a.href=gurl;a.target='_blank';a.rel='noopener';} });
+  const giftLink=()=>{ const q=[], add=(k,v)=>q.push(k+'='+encodeURIComponent(v)); if(touched){ if(promoOn) add(FORM.lenBF,LENS_BF[st.h]); else add(FORM.len,LENS[st.h]); if(st.g<5) add(FORM.guests,String(st.g)); } return q.length? gurl+(gurl.includes('?')?'&':'?')+q.join('&') : gurl; };
+  document.querySelectorAll('[data-gift]').forEach(a=>{ if(!gurl) return; a.href=gurl;a.target='_blank';a.rel='noopener'; const upd=()=>{a.href=giftLink();}; ['click','mousedown','touchstart','focus'].forEach(e=>a.addEventListener(e,upd,{passive:true})); });
   const v=$('herovid'); if(v){ const phone=matchMedia('(max-width:600px)').matches;
     if(phone){v.poster=v.dataset.phonePoster;} v.muted=true; v.src=phone?v.dataset.phone:v.dataset.desktop; v.play&&v.play().catch(()=>{});
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();} }
+  if(promoOn){ document.querySelectorAll('[data-promo]').forEach(e=>{e.hidden=false;});
+    document.querySelectorAll('[data-hours]').forEach(e=>{e.textContent='6, 7 or 8 hours (Black Friday)';});
+    document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent='6 hrs from $550';});
+    document.querySelectorAll('[data-seg="h"] button').forEach(b=>{const v=+b.dataset.v; b.innerHTML=(v+2)+' HR<small>price of '+v+'</small>'; b.setAttribute('aria-label',(v+2)+' hours for the price of '+v);}); }
   document.querySelectorAll('[data-price]').forEach(el=>{const p=SETTINGS[el.dataset.price+'Price']||0; el.textContent=p?fmt(p):'[Price]'; el.classList.toggle('tbd',!p);});
   const base={4:550,5:650,6:750}; const st={h:SETTINGS.defaultHours||6,g:2,m:'none'};
   function render(){
     const extra=(st.g-2)*50, mp=st.m==='photo'?SETTINGS.photoPrice:st.m==='film'?SETTINGS.filmPrice:0, total=base[st.h]+extra+(mp||0);
-    $('l-base').textContent=st.h+'-hour charter (2 guests)'; $('v-base').textContent=fmt(base[st.h]);
+    const hrs=st.h+(promoOn?2:0);
+    $('l-base').textContent=hrs+'-hour charter (2 guests)'+(promoOn?' · Black Friday':''); if(promoOn){$('v-base').innerHTML='<s>'+fmt(base[st.h]+200)+'</s>'+fmt(base[st.h]);} else $('v-base').textContent=fmt(base[st.h]);
     $('l-extra').textContent=st.g>2?'Additional guests ('+(st.g-2)+' × $50)':'Additional guests'; $('v-extra').textContent=fmt(extra);
     $('r-media').hidden=st.m==='none'; $('l-media').textContent=st.m==='photo'?'Clarion photo package':'Clarion photo + film package';
     $('v-media').textContent=mp?fmt(mp):'[Price]'; $('v-media').className=mp?'':'tbd';
     $('v-total').textContent=fmt(total); $('v-bal').textContent=fmt(total-150);
-    if(st.g>=5){ $('l-base').textContent=st.h+'-hour co-charter (5–8 guests, 2 boats)'; $('v-base').textContent='Quote';
+    if(st.g>=5){ $('l-base').textContent=hrs+'-hour co-charter (5–8 guests, 2 boats)'; $('v-base').textContent='Quote';
       $('l-extra').textContent='Second boat & local captain'; $('v-extra').textContent='Quote';
       $('v-total').textContent='Call for quote'; $('v-bal').textContent='Set with your quote'; }
     document.querySelectorAll('[data-seg]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(st[g.dataset.seg])))));
