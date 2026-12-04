@@ -385,7 +385,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 .lines s{color:#5C6577;margin-right:8px}
 .pn-plan{margin:-8px 0 26px!important}
 .giftcopy .promonote{color:#F95B08;margin-top:16px!important}
-/* Black Friday popup */
+/* Deal popup (Christmas) */
 .bfpop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
 .bfpop[hidden]{display:none}
 .bfpop-backdrop{position:absolute;inset:0;background:rgba(2,4,9,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s ease}
@@ -442,7 +442,7 @@ html.bfpop-lock{overflow:hidden}
 <body>
 <div class="site">
 
-<a class="promo" href="#book" data-promo hidden><span class="promo-k">Black Friday · Now through Nov 30</span><span>Book any charter and we add two hours, free.</span><span class="promo-c">See pricing →</span></a>
+<a class="promo" href="#gift" data-promo hidden><span class="promo-k">Christmas · Now through Dec 25</span><span>Gift or book any charter and we add two hours, free.</span><span class="promo-c">Gift a trip →</span></a>
 
 <nav class="nav" aria-label="Main">
 <div class="wrap">
@@ -609,7 +609,7 @@ html.bfpop-lock{overflow:hidden}
 <div class="panel p-plan" aria-live="polite">
 <div class="step">Step 01</div>
 <h3>Plan Your Trip</h3>
-<p class="promonote pn-plan" data-promo hidden>Black Friday: book by Nov 30 and we add two hours, free.</p>
+<p class="promonote pn-plan" data-promo hidden>Christmas: book by Dec 25 and we add two hours, free.</p>
 <span class="lbl2" id="lh">Trip length</span>
 <div class="seg" role="group" aria-labelledby="lh" data-seg="h">
 <button type="button" data-v="4" aria-pressed="false">4 HR</button><button type="button" data-v="5" aria-pressed="false">5 HR</button><button type="button" data-v="6" aria-pressed="false">6 HR</button>
@@ -696,7 +696,7 @@ html.bfpop-lock{overflow:hidden}
 <div class="kicker">Gift a Trip</div>
 <h2>Give a Day <span class="chrome">on the Water</span></h2>
 <p>Gift certificates are available for any trip. A great pick for birthdays, holidays and Father's Day.</p>
-<p class="promonote" data-promo hidden>Black Friday: gift certificates bought by Nov 30 get the two free hours too.</p>
+<p class="promonote" data-promo hidden>Christmas: gift certificates bought by Dec 25 come with two extra hours, free.</p>
 </div>
 <a class="btn" href="mailto:BookWRA@wilsonsreeladventures.com?subject=Gift%20Certificate" data-gift>Get a Gift Certificate <span class="arr">→</span></a>
 </div>
@@ -789,16 +789,16 @@ html.bfpop-lock{overflow:hidden}
 <button class="bfpop-x" type="button" aria-label="Close" data-bfclose><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <div class="bfpop-img"><img class="bfpop-photo" src="catch-deck.jpg" alt="" loading="lazy"><img class="bfpop-logo" src="logo.png" alt="Wilson's Reel Adventures" loading="lazy"></div>
 <div class="bfpop-body">
-<p class="bfpop-k">Black Friday · Now through Nov 30</p>
-<h2 class="bfpop-title" id="bfpop-title">Two more hours <b>on the water.</b></h2>
-<p class="bfpop-sub" id="bfpop-sub">Book any charter and we add two hours, free.</p>
+<p class="bfpop-k">Christmas · Now through Dec 25</p>
+<h2 class="bfpop-title" id="bfpop-title">Give two more hours <b>on the water.</b></h2>
+<p class="bfpop-sub" id="bfpop-sub">Gift or book any charter by Dec 25 and we add two hours, free.</p>
 <ul class="bfpop-rows">
 <li><span class="h">6 Hours</span><span class="f">for the price of 4</span><span class="p"><s>$750</s>$550</span></li>
 <li><span class="h">7 Hours</span><span class="f">for the price of 5</span><span class="p"><s>$850</s>$650</span></li>
 <li><span class="h">8 Hours</span><span class="f">for the price of 6</span><span class="p"><s>$950</s>$750</span></li>
 </ul>
-<a class="btn bfpop-cta" href="#book" data-bfgo>See Pricing &amp; Book <span class="arr">→</span></a>
-<a class="bfpop-gift" href="#gift" data-bfgo>Gift certificates get the free hours too →</a>
+<a class="btn bfpop-cta" href="mailto:BookWRA@wilsonsreeladventures.com?subject=Gift%20Certificate" data-gift data-bfgo>Get a Gift Certificate <span class="arr">→</span></a>
+<a class="bfpop-gift" href="#book" data-bfgo>Booking for yourself? See pricing →</a>
 <p class="bfpop-fine">Private charters out of Ruskin. Rates for two guests.</p>
 </div>
 </div>
@@ -813,7 +813,7 @@ const SETTINGS = {
   photoPrice: 0,       // Clarion photo package price (0 = shows [Price])
   filmPrice: 0,        // Clarion photo + film package price
   defaultHours: 6,
-  promoEnd: "2026-12-01T00:00:00-05:00"  // Black Friday (+2 free hours) runs until this moment, Eastern time. Set to "" to turn it off.
+  promoEnd: "2026-12-26T00:00:00-05:00"  // Christmas deal (+2 free hours) runs until this moment, Eastern time (end of Dec 25). Set to "" to turn it off.
 };
 // =====================================
 (function(){
@@ -840,14 +840,14 @@ const SETTINGS = {
     if(phone){v.poster=v.dataset.phonePoster;} v.muted=true; v.src=phone?v.dataset.phone:v.dataset.desktop; v.play&&v.play().catch(()=>{});
     if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();} }
   if(promoOn){ document.querySelectorAll('[data-promo]').forEach(e=>{e.hidden=false;});
-    document.querySelectorAll('[data-hours]').forEach(e=>{e.textContent='6, 7 or 8 hours (Black Friday)';});
+    document.querySelectorAll('[data-hours]').forEach(e=>{e.textContent='6, 7 or 8 hours (Christmas deal)';});
     document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent='6 hrs from $550';});
     document.querySelectorAll('[data-seg="h"] button').forEach(b=>{const v=+b.dataset.v; b.innerHTML=(v+2)+' HR<small>price of '+v+'</small>'; b.setAttribute('aria-label',(v+2)+' hours for the price of '+v);}); }
-  // Black Friday popup: opens once per visit, 5 seconds after the page loads (only while the promo runs)
+  // Deal popup: opens once per visit, 5 seconds after the page loads (only while the promo runs)
   const pop=$('bfpop');
   if(pop && promoOn){
     const card=pop.querySelector('.bfpop-card'); let lastFocus=null, shown=false;
-    try{ shown=sessionStorage.getItem('wraBFpop')==='1'; }catch(e){}
+    try{ shown=sessionStorage.getItem('wraXmasPop')==='1'; }catch(e){}
     const focusables=()=>[...card.querySelectorAll('a[href],button')];
     const onKey=e=>{ if(e.key==='Escape'){ e.preventDefault(); closePop(); return; }
       if(e.key==='Tab'){ const f=focusables(); if(!f.length) return; const first=f[0], last=f[f.length-1];
@@ -855,7 +855,7 @@ const SETTINGS = {
         else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } } };
     const closePop=()=>{ pop.classList.remove('on'); document.documentElement.classList.remove('bfpop-lock'); document.removeEventListener('keydown',onKey);
       setTimeout(()=>{ pop.hidden=true; },300); if(lastFocus && lastFocus.focus && document.body.contains(lastFocus)) lastFocus.focus({preventScroll:true}); };
-    const openPop=()=>{ if(shown) return; shown=true; try{ sessionStorage.setItem('wraBFpop','1'); }catch(e){}
+    const openPop=()=>{ if(shown) return; shown=true; try{ sessionStorage.setItem('wraXmasPop','1'); }catch(e){}
       lastFocus=document.activeElement; pop.hidden=false; document.documentElement.classList.add('bfpop-lock');
       requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('on'))); card.focus({preventScroll:true}); document.addEventListener('keydown',onKey); };
     pop.addEventListener('click',e=>{ if(e.target.closest('[data-bfclose]')) closePop(); else if(e.target.closest('[data-bfgo]')) closePop(); });
@@ -866,7 +866,7 @@ const SETTINGS = {
   function render(){
     const extra=(st.g-2)*50, mp=st.m==='photo'?SETTINGS.photoPrice:st.m==='film'?SETTINGS.filmPrice:0, total=base[st.h]+extra+(mp||0);
     const hrs=st.h+(promoOn?2:0);
-    $('l-base').textContent=hrs+'-hour charter (2 guests)'+(promoOn?' · Black Friday':''); if(promoOn){$('v-base').innerHTML='<s>'+fmt(base[st.h]+200)+'</s>'+fmt(base[st.h]);} else $('v-base').textContent=fmt(base[st.h]);
+    $('l-base').textContent=hrs+'-hour charter (2 guests)'+(promoOn?' · Christmas':''); if(promoOn){$('v-base').innerHTML='<s>'+fmt(base[st.h]+200)+'</s>'+fmt(base[st.h]);} else $('v-base').textContent=fmt(base[st.h]);
     $('l-extra').textContent=st.g>2?'Additional guests ('+(st.g-2)+' × $50)':'Additional guests'; $('v-extra').textContent=fmt(extra);
     $('r-media').hidden=st.m==='none'; $('l-media').textContent=st.m==='photo'?'Clarion photo package':'Clarion photo + film package';
     $('v-media').textContent=mp?fmt(mp):'[Price]'; $('v-media').className=mp?'':'tbd';
