@@ -379,6 +379,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 .promo[hidden],.promonote[hidden]{display:none}
 .promo-k{font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem}
 .promo-c{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.6)}
+.promo-cd{font:600 .95rem/1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(5,8,15,.22);padding:5px 10px}
+.promo-cd:empty{display:none}
 .promonote{color:#F95B08;font:600 .74rem/1.5 "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 0!important}
 .seg button small{display:block;margin-top:5px;font-size:.62rem;letter-spacing:.08em;color:#F95B08;text-transform:none}
 .seg button[aria-pressed="true"] small{color:#C44700}
@@ -409,6 +411,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overs
 .bfpop-rows .f{font:400 1rem/1.2 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;color:#8C96A8;letter-spacing:.04em}
 .bfpop-rows .p{font:600 1.55rem/1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;color:#EEF1F5;white-space:nowrap}
 .bfpop-rows s{font-weight:400;font-size:1.05rem;color:#5C6577;margin-right:8px;text-decoration-color:#F95B08}
+.bfpop-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.bfpop-cd div{border:1px solid rgba(238,241,245,.10);background:rgba(238,241,245,.03);padding:11px 4px 9px;text-align:center}
+.bfpop-cd b{display:block;font:600 2.1rem/1 "Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;color:#EEF1F5;font-variant-numeric:tabular-nums}
+.bfpop-cd span{display:block;margin-top:6px;font:600 .58rem/1 "Barlow",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8C96A8}
+.bfpop .bfpop-cdnote{margin:0 0 20px;font:600 .62rem/1.4 "Barlow",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#F95B08}
 .bfpop .bfpop-cta{width:100%}
 .bfpop .bfpop-gift{display:block;margin-top:16px;text-align:center;color:#EEF1F5;font:500 .72rem/1.5 "Barlow",sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;opacity:.8}
 .bfpop .bfpop-gift:hover{opacity:1;color:#F95B08}
@@ -428,6 +435,11 @@ html.bfpop-lock{overflow:hidden}
 .bfpop .bfpop-title{font-size:2.3rem;margin-bottom:10px}
 .bfpop .bfpop-sub{font-size:.95rem;margin-bottom:14px}
 .bfpop-rows{margin-bottom:18px}
+.bfpop-cd{gap:6px}
+.bfpop-cd div{padding:8px 2px 7px}
+.bfpop-cd b{font-size:1.55rem}
+.bfpop-cd span{font-size:.52rem;letter-spacing:.18em;margin-top:4px}
+.bfpop .bfpop-cdnote{margin-bottom:14px;font-size:.56rem}
 .bfpop-rows li{gap:10px;padding:10px 0}
 .bfpop-rows .h,.bfpop-rows .p{font-size:1.22rem}
 .bfpop-rows .f{font-size:.86rem}
@@ -442,7 +454,7 @@ html.bfpop-lock{overflow:hidden}
 <body>
 <div class="site">
 
-<a class="promo" href="#gift" data-promo hidden><span class="promo-k">Christmas · Now through Dec 25</span><span>Gift or book any charter and we add two hours, free.</span><span class="promo-c">Gift a trip →</span></a>
+<a class="promo" href="#gift" data-promo hidden><span class="promo-k">Christmas · Now through Dec 25</span><span class="promo-cd" data-cd role="timer" aria-label="Time left in the Christmas deal"></span><span>Gift or book any charter and we add two hours, free.</span><span class="promo-c">Gift a trip →</span></a>
 
 <nav class="nav" aria-label="Main">
 <div class="wrap">
@@ -792,6 +804,8 @@ html.bfpop-lock{overflow:hidden}
 <p class="bfpop-k">Christmas · Now through Dec 25</p>
 <h2 class="bfpop-title" id="bfpop-title">Give two more hours <b>on the water.</b></h2>
 <p class="bfpop-sub" id="bfpop-sub">Gift or book any charter by Dec 25 and we add two hours, free.</p>
+<div class="bfpop-cd" data-cdpop role="timer" aria-label="Time left in the Christmas deal"><div><b data-u="d">00</b><span>Days</span></div><div><b data-u="h">00</b><span>Hours</span></div><div><b data-u="m">00</b><span>Min</span></div><div><b data-u="s">00</b><span>Sec</span></div></div>
+<p class="bfpop-cdnote">Deal ends Christmas night</p>
 <ul class="bfpop-rows">
 <li><span class="h">6 Hours</span><span class="f">for the price of 4</span><span class="p"><s>$750</s>$550</span></li>
 <li><span class="h">7 Hours</span><span class="f">for the price of 5</span><span class="p"><s>$850</s>$650</span></li>
@@ -842,7 +856,16 @@ const SETTINGS = {
   if(promoOn){ document.querySelectorAll('[data-promo]').forEach(e=>{e.hidden=false;});
     document.querySelectorAll('[data-hours]').forEach(e=>{e.textContent='6, 7 or 8 hours (Christmas deal)';});
     document.querySelectorAll('[data-rate]').forEach(e=>{e.textContent='6 hrs from $550';});
-    document.querySelectorAll('[data-seg="h"] button').forEach(b=>{const v=+b.dataset.v; b.innerHTML=(v+2)+' HR<small>price of '+v+'</small>'; b.setAttribute('aria-label',(v+2)+' hours for the price of '+v);}); }
+    document.querySelectorAll('[data-seg="h"] button').forEach(b=>{const v=+b.dataset.v; b.innerHTML=(v+2)+' HR<small>price of '+v+'</small>'; b.setAttribute('aria-label',(v+2)+' hours for the price of '+v);});
+    // Countdown to the end of the deal (end of Christmas Day, Eastern), in the banner and the popup
+    const cdEnd=Date.parse(SETTINGS.promoEnd), pad=n=>String(n).padStart(2,'0');
+    const cdBar=document.querySelector('[data-cd]'), cdPop=document.querySelector('[data-cdpop]');
+    const tick=()=>{ let t=Math.max(0,Math.floor((cdEnd-Date.now())/1000));
+      if(!t){ clearInterval(cdTimer); document.querySelectorAll('[data-promo]').forEach(e=>{e.hidden=true;}); const pp=$('bfpop'); if(pp) pp.hidden=true; document.documentElement.classList.remove('bfpop-lock'); return; }
+      const d=Math.floor(t/86400), h=Math.floor(t%86400/3600), m=Math.floor(t%3600/60), s=t%60;
+      if(cdBar) cdBar.textContent=(d?d+(d===1?' day ':' days '):'')+pad(h)+':'+pad(m)+':'+pad(s)+' left';
+      if(cdPop){ const u={d:pad(d),h:pad(h),m:pad(m),s:pad(s)}; cdPop.querySelectorAll('[data-u]').forEach(b=>{b.textContent=u[b.dataset.u];}); } };
+    const cdTimer=setInterval(tick,1000); tick(); }
   // Deal popup: opens once per visit, 5 seconds after the page loads (only while the promo runs)
   const pop=$('bfpop');
   if(pop && promoOn){
